@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0"
+  }
+}

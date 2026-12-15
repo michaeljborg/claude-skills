@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:#F6F3FF; display:flex; justify-content:center; align-items:center; gap:56px;
+    font-family:-apple-system, system-ui, sans-serif; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .label { font:600 22px/1 'Fredoka', system-ui, sans-serif; color:#2B1B5A; }
+  .phone { width:351px; height:760px; border-radius:52px; background:#111; padding:12px; box-shadow:0 20px 50px rgba(43,27,90,.25); }
+  .screen { position:relative; width:100%; height:100%; border-radius:42px; overflow:hidden; background:#E9E3FF; }
+  iframe { border:0; width:390px; height:845px; transform:scale(.9); transform-origin:0 0; }
+  .island { position:absolute; top:10px; left:50%; width:96px; height:28px; margin-left:-48px; border-radius:20px; background:#000; z-index:9; }
+  .lock { background:linear-gradient(160deg, #3B2A7A, #7A3D8F 55%, #E0607A); color:#fff; }
+  .clock { position:absolute; top:62px; width:100%; text-align:center; }
+  .clock .d { font-size:17px; font-weight:600; opacity:.9; }
+  .clock .t { font-size:84px; font-weight:700; letter-spacing:-2px; line-height:1.05; }
+  .stack { position:absolute; top:240px; left:10px; right:10px; display:flex; flex-direction:column; gap:8px; }
+  .note { display:flex; gap:10px; align-items:center; padding:11px 12px; border-radius:20px;
+    background:rgba(255,255,255,.72); backdrop-filter:blur(20px); color:#111;
+    animation:in .45s cubic-bezier(.2,1.3,.4,1) both; }
+  .note img { width:36px; height:36px; border-radius:9px; flex:none; }
+  .note .txt { flex:1; min-width:0; }
+  .note .top { display:flex; justify-content:space-between; font-size:13px; font-weight:600; }
+  .note .top span:last-child { font-weight:400; color:#555; }
+  .note .body { font-size:13px; color:#222; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @keyframes in { from { transform:translateY(-40px) scale(.9); opacity:0; } to { transform:none; opacity:1; } }
+</style></head>
+<body>
+  <div class="col"><div class="label">Her phone</div>
+    <div class="phone"><div class="screen"><div class="island"></div><iframe id="sender" src="/"></iframe></div></div></div>
+  <div class="col"><div class="label">His phone</div>
+    <div class="phone"><div class="screen lock"><div class="island"></div>
+      <div class="clock"><div class="d">Saturday, December 14</div><div class="t">9:41</div></div>
+      <div class="stack" id="stack"></div></div></div></div>
+<script>
+const MESSAGES = ['I require attention immediately.', 'Hi. Hello. Hi.', 'Stop what you are doing and text me.',
+  'I am bored and it is your problem now.', 'Look at your phone. Yes, you.'];
+let k = 0;
+function notify() {
+  const n = document.createElement('div');
+  n.className = 'note';
+  n.innerHTML = '<img src="/icon.png"><div class="txt"><div class="top"><span>🔔 You’re being bothered</span><span>now</span></div><div class="body"></div></div>';
+  n.querySelector('.body').textContent = MESSAGES[k++ % MESSAGES.length];
+  const stack = document.getElementById('stack');
+  stack.prepend(n);
+  while (stack.children.length > 6) stack.lastChild.remove();
+}
+// Every send from the left phone shows up on the right one a moment later.
+const f = document.getElementById('sender');
+f.addEventListener('load', () => {
+  const w = f.contentWindow, real = w.fetch.bind(w);
+  w.fetch = async (url, opts) => {
+    const r = await real(url, opts);
+    if (String(url).includes('/api/bother') && r.ok) setTimeout(notify, 450);
+    return r;
+  };
+  // A soft dot where the finger touches.
+  const d = w.document;
+  const st = d.createElement('style');
+  st.textContent = '.touch{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(43,27,90,.28);pointer-events:none;z-index:99;animation:t .45s ease-out forwards}@keyframes t{from{transform:scale(.6);opacity:1}to{transform:scale(1.3);opacity:0}}';
+  st.textContent += 'body{padding-top:calc(47px + 1rem)!important}.corner{top:calc(47px + .75rem)!important}#art{padding-bottom:20px}';
+  d.head.appendChild(st);
+  d.addEventListener('pointerdown', (e) => {
+    const t = d.createElement('div'); t.className = 'touch';
+    t.style.left = e.clientX + 'px'; t.style.top = e.clientY + 'px';
+    d.body.appendChild(t); setTimeout(() => t.remove(), 500);
+  });
+  window.ready = true;
+});
+</script>
+</body></html>
