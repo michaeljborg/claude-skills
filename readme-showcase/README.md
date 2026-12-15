@@ -29,8 +29,6 @@ Or ask for it in plain words, e.g. "make this README like bother-me" or "make de
 
 | Path | |
 | --- | --- |
-| `SKILL.md` | The format, layout template and workflow |
+| `SKILL.md` | The format, layout and configuration templates, and workflow |
 | `references/gif-recording.md` | How the GIFs are recorded and checked |
-| `examples/bother-me-README.md` | A finished README in this format |
-| `examples/bother-me-configuration.md` | A finished `docs/configuration.md` |
 | `examples/gif-recording/` | Working Playwright scripts and stage pages for the demo and setup GIFs |

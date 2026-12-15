@@ -5,7 +5,7 @@ description: Write or restyle a GitHub README in Michael's showcase format (cent
 
 # README showcase format
 
-The format comes from the bother-me project (`examples/bother-me-README.md` is the finished README; read it first). It is meant for small personal projects that people should be able to understand in five seconds and set up in a few steps.
+The format comes from the bother-me project. It is meant for small personal projects that people should be able to understand in five seconds and set up in a few steps.
 
 ## What the user cares about
 
@@ -13,6 +13,22 @@ The format comes from the bother-me project (`examples/bother-me-README.md` is t
 - **The intro and the GIF carry the README.** Everything after them stays minimal.
 - **Simple setup.** As few steps as possible, each one a single action. Anything optional (environment variables, running locally) goes in `docs/configuration.md`, not the README.
 - Their own names and pictures may appear in demo GIFs.
+
+The wording to aim for, from the bother-me README:
+
+```markdown
+<p align="center"><i>One big red button. Press it to get their attention.</i></p>
+
+## Features
+
+- Each press sends a push notification to the other phone
+- Works both ways: one link for both people, each phone picks who it is
+- Leaderboard of who has bothered who more
+
+1. Click **Deploy**. It copies the repo and creates the storage the app needs.
+2. Open your site in Safari and choose a passcode. Both phones will use it.
+4. Add it to your Home Screen. Do this after setting the names, because your app is named after the other person.
+```
 
 ## Layout
 
@@ -72,9 +88,23 @@ https://vercel.com/new/clone?repository-url={url-encoded repo URL}&stores={url-e
 
 ## docs/configuration.md
 
-See `examples/bother-me-configuration.md`. Contains:
-- One sentence saying nothing is required, then a table of optional environment variables (`| Variable | |`), each with what it does and what happens if it isn't set.
-- `## Running locally` with the commands in a code block, plus any gotcha (e.g. local dev sharing the production storage).
+````markdown
+# Configuration
+
+Nothing needs to be set in {host}: {what the app sets up by itself on first use}. If you'd rather set them yourself, these environment variables take priority:
+
+| Variable | |
+|---|---|
+| `{NAME}` | {What it does. What happens if it isn't set} |
+
+## Running locally
+
+```
+{install and run commands}
+```
+
+{Any gotcha, e.g. "`vercel dev` uses the same Blob store as your deployed app, so anything you change locally changes there too."}
+````
 
 ## Repo polish (ask before changing GitHub settings)
 
